@@ -1,0 +1,22 @@
+[project]
+name = "lyriculous"
+version = "0.1.0"
+description = "Harvest lyrics + musical metadata from your Spotify library and write new songs with Claude."
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.14",
+    "spotipy>=2.26",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+lyriculous = "lyriculous.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lyriculous"]
